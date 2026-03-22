@@ -1,0 +1,69 @@
+{
+  "commands": [
+    {
+      "name": "weather",
+      "description": "Get current weather from wttr.in",
+      "url": "https://wttr.in/?format=j1",
+      "method": "GET",
+      "outputFormat": "json",
+      "cache": {
+        "enabled": true,
+        "ttl": 600
+      }
+    },
+    {
+      "name": "hackernews",
+      "description": "Get top stories from Hacker News",
+      "url": "https://hacker-news.firebaseio.com/v0/topstories.json",
+      "method": "GET",
+      "outputFormat": "json",
+      "cache": {
+        "enabled": true,
+        "ttl": 300
+      }
+    },
+    {
+      "name": "github-repo",
+      "description": "Get GitHub repository info",
+      "url": "https://api.github.com/repos/rad1229208927/cli-anything",
+      "method": "GET",
+      "headers": {
+        "Accept": "application/vnd.github.v3+json"
+      },
+      "outputFormat": "table",
+      "cache": {
+        "enabled": true,
+        "ttl": 300
+      }
+    },
+    {
+      "name": "quote",
+      "description": "Get a random quote",
+      "url": "https://api.quotable.io/random",
+      "method": "GET",
+      "outputFormat": "text",
+      "cache": {
+        "enabled": false,
+        "ttl": 0
+      }
+    },
+    {
+      "name": "post-test",
+      "description": "Test POST request to JSONPlaceholder",
+      "url": "https://jsonplaceholder.typicode.com/posts",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "foo",
+        "body": "bar",
+        "userId": 1
+      },
+      "outputFormat": "json"
+    }
+  ],
+  "defaultOutputFormat": "text",
+  "cacheDir": "./.cache",
+  "defaultCacheTTL": 300
+}
